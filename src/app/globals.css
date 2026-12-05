@@ -1,0 +1,102 @@
+@import "tailwindcss";
+/* HeroUI v3 — must be immediately after tailwindcss (import order matters) */
+@import "@heroui/styles";
+
+/* ==================== Brand theme (emerald — original app identity) ==================== */
+/* HeroUI reads these CSS variables; overriding them re-brands every component at once. */
+:root {
+  --accent: oklch(0.62 0.15 157);
+  --accent-hover: oklch(0.57 0.15 157);
+  --accent-soft: oklch(0.93 0.05 157);
+  --accent-soft-foreground: oklch(0.38 0.09 157);
+  --accent-soft-hover: oklch(0.9 0.07 157);
+  --focus: oklch(0.62 0.15 157);
+  --link: oklch(0.5 0.13 157);
+  --success: oklch(0.62 0.15 157);
+}
+
+.dark {
+  --accent: oklch(0.74 0.15 157);
+  --accent-hover: oklch(0.79 0.14 157);
+  --accent-soft: oklch(0.28 0.04 157);
+  --accent-soft-foreground: oklch(0.85 0.1 157);
+  --accent-soft-hover: oklch(0.32 0.05 157);
+  --focus: oklch(0.74 0.15 157);
+  --link: oklch(0.8 0.12 157);
+  --success: oklch(0.74 0.15 157);
+}
+
+/* ==================== App font ====================
+   Noto Serif Bengali is the primary UI font (authorized): it covers the
+   Bengali script plus basic Latin, so the whole app renders in one
+   consistent serif family. Geist stays as a deep fallback. */
+body {
+  font-family: var(--font-noto-serif-bengali), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* ==================== App utilities ==================== */
+
+/* Mobile safe area support */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Prevent text selection on interactive elements */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Input zoom prevention on iOS */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ==================== Calendar ==================== */
+/* Calendar cells: responsive sizing from tiny phones to large desktops */
+.cal-cell {
+  min-height: clamp(2.75rem, 8vw, 6.5rem);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.cal-cell:active {
+  transform: scale(0.97);
+}
+
+/* Calendar month titles must ALWAYS show the full month name — never
+   truncated — on any display size. The grid column adapts instead of the
+   text being cut. */
+.month-name-full {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* ==================== Print (reports / salary slips) ==================== */
+@media print {
+  body {
+    background: white !important;
+  }
+}
